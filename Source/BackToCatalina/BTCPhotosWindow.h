@@ -1,5 +1,5 @@
 #import <AppKit/AppKit.h>
-#import "BackToCatalina.h"
+#import "CommonDef.h"
 
 static inline BOOL BTCIsPhotosMainWindow(NSWindow *window) {
     return isPhotos && isTahoeOrLater &&

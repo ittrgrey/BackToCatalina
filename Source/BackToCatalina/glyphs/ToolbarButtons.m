@@ -6,7 +6,7 @@
 //
 
 #include "shared.h"
-#include "../ZKSwizzle.h"
+#include "../shared/ZKSwizzle.h"
 
 static NSDictionary *BTCApplicationPrefsGlyphMap(void) {
     static NSDictionary *map;

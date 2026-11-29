@@ -5,8 +5,9 @@
 //  Created by ittrgrey on 29/08/2026.
 //
 
-#include "../BackToCatalina.h"
-#include "../ZKSwizzle.h"
+#include "../shared/CommonDef.h"
+#include "../shared/ZKSwizzle.h"
+#include <AppKit/AppKit.h>
 
 static char BTCReplacementGlyphKey;
 static inline void BTCMarkReplacementGlyph(NSImage *image) {

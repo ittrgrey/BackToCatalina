@@ -1,6 +1,6 @@
 #import <AppKit/AppKit.h>
 #import <objc/runtime.h>
-#import "dobby.h"
+#import "shared/dobby.h"
 
 static BOOL BTCNoToolbarAnimation(void) { return NO; }
 static void *BTCOriginalAddRemoveDecision;

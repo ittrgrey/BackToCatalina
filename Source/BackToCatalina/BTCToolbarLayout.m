@@ -1,6 +1,6 @@
 #import <AppKit/AppKit.h>
 #import <objc/runtime.h>
-#import "ZKSwizzle.h"
+#import "shared/ZKSwizzle.h"
 #import "BTCPhotosWindow.h"
 
 static NSString *const BTCLayoutVersion = @"BTCToolbarSpacing.v1";
@@ -311,6 +311,7 @@ hook(NSToolbar)
         [[NSUserDefaults standardUserDefaults] setObject:@{@"userOwned":@YES} forKey:BTCMarkerKey(toolbar)];
     _orig(void, sender);
 }
+
 endhook
 
 @interface NSObject (BTCToolbarLayoutView)

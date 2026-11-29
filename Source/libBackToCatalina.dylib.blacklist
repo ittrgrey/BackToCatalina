@@ -176,7 +176,6 @@ CoreServicesUIAgent
 universalaccessd
 com.apple.sbd
 cloudd
-WindowManager
 usernotificationsd
 accountsd
 pboard
@@ -206,5 +205,3 @@ Vivaldi Helper (Renderer)
 Dock
 com.apple.dt.Devices
 FindMy
-Calculator
-ControlCenter.app/Contents/MacOS/ControlCenter

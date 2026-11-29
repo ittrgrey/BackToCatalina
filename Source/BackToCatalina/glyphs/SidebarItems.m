@@ -6,7 +6,7 @@
 //
 
 #include "shared.h"
-#include "../ZKSwizzle.h"
+#include "../shared/ZKSwizzle.h"
 
 NSImage* FindLegacySidebarGlyph(NSString* symbolName) {
     if (!symbolName || !carBundle) return nil;

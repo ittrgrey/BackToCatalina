@@ -1,7 +1,7 @@
-#include "BackToCatalina.h"
+#include "shared/CommonDef.h"
 
-#include "dobby.h"
-#include "ZKSwizzle.h"
+#include "shared/dobby.h"
+#include "shared/ZKSwizzle.h"
 
 NSBundle* carBundle;
 BOOL isTahoeOrLater;
@@ -45,33 +45,6 @@ __attribute__((constructor)) static void BTCInstallAppHooks(void) {
         ZKSwizzleGroup(BTCGoldenGateSidebarFont);
     }
     if (isWeather && isGoldenGateOrLater) ZKSwizzleGroup(BTCWeather);
-}
-
-CTFontRef (*_FontCreateWithFontDescriptorOld)(CTFontDescriptorRef _Nonnull descriptor, CGFloat size, const CGAffineTransform * _Nullable matrix);
-// Helvetica Neue restoration
-CTFontRef FontCreateWithFontDescriptorNew(CTFontDescriptorRef _Nonnull descriptor, CGFloat size, const CGAffineTransform * _Nullable matrix) {
-    CTFontRef orig = _FontCreateWithFontDescriptorOld(descriptor, size, matrix);
-    CFDictionaryRef dictionary = CTFontDescriptorCopyAttributes(descriptor);
-    NSString *fontName = CFDictionaryGetValue(dictionary, (__bridge CFStringRef)NSFontNameAttribute);
-    NSString *fontTraits = CFDictionaryGetValue(dictionary, (__bridge CFStringRef)NSFontTraitsAttribute);
-    NSString *uiAttr = CFDictionaryGetValue(dictionary, @"NSCTFontUIUsageAttribute");
-    if (uiAttr || (!fontName && fontTraits) || ([fontName containsString:@"AppleSystemUIFont"] &&
-         !([NSBundle.mainBundle.bundleIdentifier containsString:@"Passwords"]
-            || [NSBundle.mainBundle.bundleIdentifier containsString:@"Safari"] ))) {
-        NSMutableDictionary *mutableDictionary = [(__bridge NSDictionary *)dictionary mutableCopy];
-        [mutableDictionary removeObjectForKey:@"NSCTFontTraitsAttribute"];
-        [mutableDictionary removeObjectForKey:@"NSCTFontUIUsageAttribute"];
-        
-        // Setting this value reverts SF Pro usage to Helvetica Neue
-        [mutableDictionary setValue:([fontName containsString:@"Bold"]) ? @"HelveticaNeue-Bold" : @"AppleSystemUIFont" forKey:NSFontNameAttribute];
-        CTFontDescriptorRef newDescriptor = CTFontDescriptorCreateWithAttributes((__bridge CFDictionaryRef)mutableDictionary);
-        if (newDescriptor) {
-            CTFontRef newFont = _FontCreateWithFontDescriptorOld(newDescriptor, size, matrix);
-            return newFont ? newFont : orig;
-        }
-    }
-    
-    return orig;
 }
 
 Boolean CommonAppKitTrue(void) {
@@ -122,12 +95,11 @@ WEAK_IMPORT_ATTRIBUTE
         }
     }
 #ifdef APPLY_SYRAH
-    DobbyHook(DobbySymbolResolver(NULL, "CTFontCreateWithFontDescriptor"), FontCreateWithFontDescriptorNew, (void**)&_FontCreateWithFontDescriptorOld);
-
-    CFErrorRef error;
-    CTFontManagerRegisterFontsForURL(CFURLCreateWithString(NULL, CFSTR("/private/var/ammonia/core/tweaks/libBackToCatalina/BTC_VisualStyle.bundle/Contents/Resources/HelveticaNeue-Bold.ttf"), NULL), kCTFontManagerScopeProcess, &error);
+    DobbyHook(DobbySymbolResolver("AppKit", "_NSBoxUseLegacyMetricsDefaultValueFunction"), CommonAppKitTrue, (void**)&CommonOld);
     
+    DobbyHook(DobbySymbolResolver("AppKit", "_NSCellUseLegacyFontSizeDefaultValueFunction"), CommonAppKitTrue, (void**)&CommonOld);
     
+    DobbyHook(DobbySymbolResolver("AppKit", "_NSButtonAdjustAlignmentRectInsetsForGladeArtworkDefaultValueFunction"), CommonAppKitFalse, (void**)&CommonOld);
 #endif
     DobbyHook(DobbySymbolResolver("AppKit", "_NSToolbarItemViewerCompatabilitySelectionWidgetDefaultValueFunction"),
               CommonAppKitTrue,
