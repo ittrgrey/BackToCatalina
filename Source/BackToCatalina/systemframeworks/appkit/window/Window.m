@@ -15,25 +15,40 @@ hook(NSWindow)
     if ([bundleIdentifier isEqualToString:@"com.apple.iCal"] || [bundleIdentifier isEqualToString:@"com.apple.freeform"]) {
         style &= ~NSWindowStyleMaskFullSizeContentView;
     }
-    return _orig(id, contentRect, style, backingStoreType, flag);
+    
+    if ([[self className] isEqualToString:@"_NSAlertPanel"] || // NSAlert - prepare for titlebar stuff
+        [[self className] isEqualToString:@"LAAuthWindow"] ||
+        [[self className] isEqualToString:@"SFAuthenticationWindow"]) {
+        style &= ~NSWindowStyleMaskFullSizeContentView;
+    }
+    return ZKOrig(id, contentRect, style, backingStoreType, flag);
+}
+
+- (BOOL)titlebarAppearsTransparent {
+    if ([NSBundle.mainBundle.bundleIdentifier isEqualToString:@"com.apple.Notes"] || [NSBundle.mainBundle.bundleIdentifier isEqualToString:@"com.apple.TV"] || [NSBundle.mainBundle.bundleIdentifier isEqualToString:@"com.apple.iCal"] || [NSBundle.mainBundle.bundleIdentifier isEqualToString:@"com.apple.freeform"] ||
+        (([(NSWindow*)self isKindOfClass:[NSPanel class]]) && ![[self className] isEqualToString:@"_NSAlertPanel"])) {
+        return NO;
+    }
+    
+    
+    if ([[self className] isEqualToString:@"_NSAlertPanel"]
+        || [[self className] isEqualToString:@"LAAuthWindow"]
+        || [[self className] isEqualToString:@"SFAuthenticationWindow"]) {
+        return NO;
+    }
+
+    return ZKOrig(BOOL);
 }
 
 - (NSUInteger)sheetBehavior {
     return 3;
 }
 
-- (void)setTitlebarAppearsTransparent:(BOOL)value {
-    if ([NSBundle.mainBundle.bundleIdentifier isEqualToString:@"com.apple.Notes"] || [NSBundle.mainBundle.bundleIdentifier isEqualToString:@"com.apple.TV"] || [NSBundle.mainBundle.bundleIdentifier isEqualToString:@"com.apple.iCal"] || [NSBundle.mainBundle.bundleIdentifier isEqualToString:@"com.apple.freeform"]) {
-        value = NO;
-    }
-    _orig(void, value);
-}
-
 - (void)setTitlebarHeight:(CGFloat)value {
     if ([NSBundle.mainBundle.bundleIdentifier isEqualToString:@"com.apple.TV"]) {
         return;
     }
-    _orig(void, value);
+    ZKOrig(void, value);
 }
 
 // Tahoe (well, earlier versions of it) seems to read from this value exclusively for the corner radius. Why, I'm not sure...
@@ -45,8 +60,8 @@ hook(NSWindow)
 #endif
 }
 
-- (long long)titleVisibility {
-    return [NSBundle.mainBundle.bundleIdentifier isEqualToString:@"com.apple.systempreferences"] ? 1 : ZKOrig(long long);
+- (NSWindowTitleVisibility)titleVisibility {
+    return [NSBundle.mainBundle.bundleIdentifier isEqualToString:@"com.apple.systempreferences"] ? NSWindowTitleHidden : ZKOrig(long long);
 }
 
 // Get rid of the new translucent separator for standard titlebars

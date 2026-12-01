@@ -103,4 +103,15 @@ hook(NSThemeFrame)
     return YES;
 }
 
+// Apply non-vibrant appearance state for alert panels, in line with pre-Big Sur behaviour
+- (NSAppearance*)effectiveAppearance {
+    if ([[[(id)self window] className] isEqualToString:@"_NSAlertPanel"] ||
+        [[[(id)self window] className] isEqualToString:@"LAAuthWindow"] ||
+        [[[(id)self window] className] isEqualToString:@"SFAuthenticationWindow"]) {
+        return [[ZKOrig(NSAppearance*) name] containsString:@"Dark"] ? [NSAppearance appearanceNamed:NSAppearanceNameDarkAqua] : [NSAppearance appearanceNamed:NSAppearanceNameAqua];
+    }
+    
+    return ZKOrig(NSAppearance*);
+}
+
 endhook
