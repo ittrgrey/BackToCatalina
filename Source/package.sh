@@ -11,7 +11,7 @@ MARKETING_VERSION="1.0"
 MAIN_DYLIB="$BUILT_PRODUCTS_DIR/libBackToCatalina.dylib"
 DOCK_DYLIB="$BUILT_PRODUCTS_DIR/libBackToCatalinaDock.dylib"
 MAIN_DENYLIST="$SRCROOT/libBackToCatalina.dylib.blacklist"
-DOCK_ALLOWLIST="$SRCROOT/libBackToCatalinaDock.dylib.whitelist"
+DOCK_ALLOWLIST="$SRCROOT/libBackToCatalinaDock.dylib.allowlist"
 BUNDLE_FILE="$SRCROOT/BTC_VisualStyle.bundle"
 
 required_files=(
