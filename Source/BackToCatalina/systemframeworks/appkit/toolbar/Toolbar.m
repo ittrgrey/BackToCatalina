@@ -163,10 +163,3 @@ hook(NSSeparatorToolbarItemView, BTCDisableSectionTracking)
 }
 
 endhook
-
-hook(NSToolbarButton)
-
-- (NSEdgeInsets)alignmentRectInsets {
-    return NSEdgeInsetsMake(20, 20, 0, 0);
-}
-endhook
