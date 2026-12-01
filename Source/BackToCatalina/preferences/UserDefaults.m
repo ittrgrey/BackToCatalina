@@ -43,7 +43,7 @@
         @"NSTextFieldGalaIntrinsicContentSizeBehavior": @YES,
         @"NSTextFieldMaintainIntrinsicWidthForWrappers": @NO,
         @"NSCellUseLegacyFontSize": @YES,
-        @"NSWindowShouldAlwaysFloatTitlebar": @NO,
+        //@"NSWindowShouldAlwaysFloatTitlebar": @NO, // CAUSES VISIBILITY ISSUES
         @"NSButtonMayNeedLegacyAutomaticBezelStyleBehavior": @YES,
         @"NSImageSubstituteSymbolImages": @NO, // Old checkmark in context menus
         @"_NSTextViewSkyGlowEnabled": @NO,
